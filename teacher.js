@@ -5,6 +5,11 @@ import { collection, addDoc, deleteDoc, doc, getDocs, query, orderBy, serverTime
 const msg = document.getElementById('msg');
 const $ = id => document.getElementById(id);
 const text = id => $(id).value.trim();
+const GRADES = { prep1: 'أولى إعدادي', prep2: 'تانية إعدادي', prep3: 'تالتة إعدادي' };
+function grade(id) {
+  if (!GRADES[$(id).value]) throw new Error('اختار المرحلة');
+  return $(id).value;
+}
 
 // بيصغّر الصورة عشان تتحفظ جوه قاعدة البيانات (أقل من 1 ميجا)
 async function shrink(file) {
@@ -29,7 +34,7 @@ async function list(name) {
   box.innerHTML = '';
   snap.forEach(d => {
     const row = document.createElement('p');
-    row.textContent = (d.data().title || d.data().text) + ' ';
+    row.textContent = (d.data().title || d.data().text) + ' — ' + (GRADES[d.data().grade] || 'من غير مرحلة') + ' ';
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'opt';
@@ -68,14 +73,15 @@ function form(name, build) {
 form('videos', () => {
   const url = text('v-url');
   if (!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url)) throw new Error('حط لينك يوتيوب يبدأ بـ https');
-  return { title: text('v-title'), url };
+  return { title: text('v-title'), url, grade: grade('v-grade') };
 });
 form('questions', async () => {
+  const level = grade('q-grade');
   const answers = [text('a0'), text('a1'), text('a2')];
   if (!text('q-text') || answers.some(a => !a)) throw new Error('اكتب السؤال والتلات إجابات');
-  return { text: text('q-text'), answers, correct: Number($('correct').value), image: await shrink($('q-image').files[0]) };
+  return { text: text('q-text'), answers, correct: Number($('correct').value), grade: level, image: await shrink($('q-image').files[0]) };
 });
-form('photos', async () => ({ title: text('p-title'), image: await shrink($('p-image').files[0]) }));
+form('photos', async () => ({ title: text('p-title'), grade: grade('p-grade'), image: await shrink($('p-image').files[0]) }));
 
 onAuthStateChanged(auth, async user => {
   if (user && await isTeacher(user)) ['videos', 'questions', 'photos'].forEach(list);
