@@ -76,12 +76,16 @@ handle('login-form', async () => {
     return 'أهلًا يا مستر';
   }
   if (!user.emailVerified) {
+    let text = 'أكّد الإيميل الأول، بعتنالك رسالة (بص كمان في Spam)';
     try {
       await sendEmailVerification(user);
+    } catch (error) {
+      if (error.code !== 'auth/too-many-requests') throw error;
+      text = 'أكّد الإيميل الأول: افتح الرسالة اللي وصلتك قبل كده (بص في Spam) ودوس اللينك';
     } finally {
       await signOut(auth);
     }
-    return 'أكّد الإيميل الأول، بعتنالك رسالة (بص كمان في Spam)';
+    return text;
   }
   location.href = 'index.html';
   return 'أهلًا بيك';
