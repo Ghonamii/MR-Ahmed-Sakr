@@ -1295,3 +1295,7 @@ nav {
   color: var(--teal);
   font-weight: 700;
 }
+/* الصفحات دي تظهر بعد تسجيل الدخول بس */
+body:not(.in) nav a[href="videos.html"],
+body:not(.in) nav a[href="questions.html"] { display: none; }
+body.in nav a[href="login.html"] { display: none; }
