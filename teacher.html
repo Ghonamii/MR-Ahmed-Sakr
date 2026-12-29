@@ -54,6 +54,7 @@
       <p id="msg" role="status" style="position:sticky;top:0"></p>
       <h3>الفيديوهات</h3>
       <form id="videos-form" class="auth">
+        <label><span>المرحلة</span><select id="v-grade" required><option value="">اختار المرحلة</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option></select></label>
         <label><span>عنوان الدرس</span><input id="v-title" type="text" required maxlength="300"></label>
         <label><span>لينك اليوتيوب</span><input id="v-url" type="url" required></label>
         <button class="primary" type="submit">إضافة</button>
@@ -61,6 +62,7 @@
       <div id="videos-list"></div>
       <h3>الأسئلة</h3>
       <form id="questions-form" class="auth">
+        <label><span>المرحلة</span><select id="q-grade" required><option value="">اختار المرحلة</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option></select></label>
         <label><span>السؤال</span><input id="q-text" type="text" required maxlength="300"></label>
         <label><span>الإجابة 1</span><input id="a0" type="text" required maxlength="300"></label>
         <label><span>الإجابة 2</span><input id="a1" type="text" required maxlength="300"></label>
@@ -72,6 +74,7 @@
       <div id="questions-list"></div>
       <h3>الصور</h3>
       <form id="photos-form" class="auth">
+        <label><span>المرحلة</span><select id="p-grade" required><option value="">اختار المرحلة</option><option value="prep1">أولى إعدادي</option><option value="prep2">تانية إعدادي</option><option value="prep3">تالتة إعدادي</option></select></label>
         <label><span>عنوان الصورة</span><input id="p-title" type="text" required maxlength="300"></label>
         <label><span>الصورة</span><input id="p-image" type="file" required accept="image/*"></label>
         <button class="primary" type="submit">إضافة</button>
