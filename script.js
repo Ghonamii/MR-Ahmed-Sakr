@@ -19,6 +19,7 @@ const T = {
   "No account yet?": "معندكش حساب؟",
   "Already have an account?": "عندك حساب؟",
   "Questions": "الأسئلة",
+  "Photos": "الصور",
   "Videos": "الفيديوهات",
   "Test yourself": "اختبر نفسك",
   "Choose an answer to see if it is right.": "اختار الإجابة وشوف صح ولا غلط.",
