@@ -1,6 +1,6 @@
 // ===== قفل الصفحات + القايمة + عرض المحتوى =====
 import { auth, db, isTeacher, onAuthStateChanged, signOut } from './firebase.js';
-import { collection, getDocs, query, orderBy } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { collection, getDocs, query, where, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const page = document.body.dataset.page; // videos / questions / photos / teacher
 const nav = document.querySelector('nav');
@@ -88,8 +88,16 @@ onAuthStateChanged(auth, async user => {
   document.querySelector('main').style.visibility = 'visible';
   if (page === 'teacher') return;
   try {
-    const snap = await getDocs(query(collection(db, page), orderBy('createdAt', 'desc')));
-    items = snap.docs.map(d => d.data());
+    // الطالب يشوف محتوى مرحلته بس، والمدرس يشوف الكل
+    let source = collection(db, page);
+    if (!teacher) {
+      const student = await getDoc(doc(db, 'students', user.uid));
+      if (!student.exists()) throw new Error('الحساب ده مفيهوش مرحلة دراسية، سجّل من صفحة حساب جديد');
+      source = query(source, where('grade', '==', student.data().grade));
+    }
+    const snap = await getDocs(source);
+    items = snap.docs.map(d => d.data())
+      .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
     draw();
   } catch (e) {
     document.getElementById('list').textContent = 'حصلت مشكلة في التحميل: ' + e.message;
