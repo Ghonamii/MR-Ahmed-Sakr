@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
+  <body data-page="questions">
     <!-- الدورق المتعلق: اشده لتحت للدارك مود -->
     <button class="bulb" type="button" aria-label="الوضع الداكن، اسحب لتحت" title="شدّني لتحت" aria-pressed="false">
       <i></i>
@@ -49,7 +49,7 @@
       </button>
     </header>
     <!-- محتوى الصفحة -->
-    <main class="page wrap">
+    <main class="page wrap" style="visibility:hidden">
       <h2>
         Test yourself
       </h2>
@@ -64,9 +64,7 @@
       <a class="brand footer-brand" href="index.html"><span class="atom">⚛</span><span><b>MR / Ahmed Sakr</b><small>SCIENCE TEACHER</small></span></a><span>© 2026 MR / Ahmed Sakr. All rights reserved.</span><a href="#">Back to top ↑</a>
     </footer>
     <!-- ملفات الجافا سكريبت -->
-    <script src="questions.js">
-    </script>
-    <script src="script.js">
-    </script>
+    <script src="script.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>
