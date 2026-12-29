@@ -1,15 +1,8 @@
 // ===== التسجيل والدخول =====
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendEmailVerification, signOut, deleteUser
-} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-import { firebaseConfig } from './config.js';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, deleteUser } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import { auth, db, isTeacher, signOut } from './firebase.js';
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
 auth.languageCode = 'ar'; // إيميل التأكيد بالعربي
 
 const msg = document.getElementById('msg');
@@ -77,6 +70,11 @@ handle('signup-form', async () => {
 // تسجيل الدخول
 handle('login-form', async () => {
   const { user } = await signInWithEmailAndPassword(auth, value('email'), password());
+  // المدرس يدخل على لوحته على طول
+  if (await isTeacher(user)) {
+    location.href = 'teacher.html';
+    return 'أهلًا يا مستر';
+  }
   if (!user.emailVerified) {
     try {
       await sendEmailVerification(user);
