@@ -1,0 +1,1297 @@
+/* ألوان الموقع الأساسية */
+:root {
+  --mist: #E4EEEA;
+  --sage: #A9CDB8;
+  --teal: #3E8E7E;
+  --deep: #123B36;
+  --white: #f8fbf9;
+}
+
+/* تنسيق عام */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--deep);
+  font-family: 'DM Sans',sans-serif;
+}
+
+.wrap {
+  width: min(1240px,calc(100% - 64px));
+  margin: auto;
+}
+
+/* الشريط العلوي */
+.nav {
+  height: 88px;
+  margin-top: 20px;
+  padding: 0 26px;
+  border: 1px solid #c2d9ce;
+  border-radius: 22px;
+  background: rgba(248,251,249,.88);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 35px #123b3610;
+}
+
+/* اسم المدرس والشعار */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--deep);
+}
+
+.brand b {
+  font: 700 20px Outfit,sans-serif;
+  display: block;
+  letter-spacing: -.5px;
+}
+
+.brand small {
+  display: block;
+  color: var(--teal);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+
+/* رمز الذرة */
+.atom {
+  font-size: 43px;
+  line-height: 1;
+  color: var(--teal);
+}
+
+/* روابط القايمة */
+nav {
+  display: flex;
+  gap: 38px;
+}
+
+nav a,footer>a {
+  color: var(--deep);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a.active {
+  border-bottom: 2px solid var(--teal);
+  padding-bottom: 10px;
+}
+
+/* الشريط العلوي */
+.nav-cta,.primary {
+  background: var(--deep);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 15px 22px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav-cta span,.primary span {
+  color: var(--sage);
+  margin-left: 12px;
+}
+
+/* زرار القايمة في الموبايل */
+.menu {
+  display: none;
+  border: 0;
+  background: none;
+  color: var(--deep);
+  font-size: 24px;
+}
+
+/* الواجهة الرئيسية */
+.hero {
+  min-height: 610px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-top: 24px;
+}
+
+.hero-copy {
+  padding: 40px 0 30px;
+  position: relative;
+  z-index: 2;
+}
+
+/* العنوان الصغير */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: var(--teal);
+}
+
+.eyebrow span {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* العناوين */
+h1,h2,h3,p {
+  margin-top: 0;
+}
+
+h1 {
+  font: 800 clamp(54px,6vw,82px)/.98 Outfit,sans-serif;
+  letter-spacing: -4px;
+  margin: 22px 0 18px;
+}
+
+h1 em,h2 em {
+  font-style: normal;
+  color: var(--teal);
+}
+
+/* تنسيق عام */
+.intro {
+  max-width: 510px;
+  color: #49675f;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+/* الزرار الأساسي */
+.primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 17px 24px;
+}
+
+/* الزرار الثانوي */
+.secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--deep);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* تنسيق عام */
+.play {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--teal);
+}
+
+/* خطوات افهم واتدرّب واتفوّق */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 58px;
+}
+
+.stats div {
+  display: grid;
+  gap: 4px;
+}
+
+.stats b {
+  font: 700 22px Outfit;
+  color: var(--teal);
+}
+
+.stats small {
+  font-size: 11px;
+  color: #668078;
+}
+
+.stats i {
+  height: 30px;
+  width: 1px;
+  background: #b8d1c5;
+}
+
+/* تنسيق عام */
+.visual {
+  height: 560px;
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* الدواير اللي ورا الصورة */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.orb-one {
+  width: 440px;
+  height: 440px;
+  right: 25px;
+  bottom: 22px;
+  background: linear-gradient(145deg,#b7d8c7,#3e8e7e);
+}
+
+.orb-two {
+  width: 340px;
+  height: 340px;
+  right: 74px;
+  bottom: 68px;
+  border: 1px solid #e4eeea;
+  background: transparent;
+}
+
+/* صورة المدرس */
+.portrait {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+.portrait img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 22px 25px #123b3622);
+}
+
+/* الرموز العلمية العايمة */
+.science {
+  position: absolute;
+  z-index: 3;
+  color: var(--deep);
+  font-family: Outfit;
+  font-weight: 800;
+}
+
+/* أماكن الرموز العلمية */
+.s-dna {
+  top: 65px;
+  right: 10px;
+  border: 1px solid #8db9a5;
+  border-radius: 50%;
+  padding: 22px;
+  transform: rotate(20deg);
+  font-size: 18px;
+}
+
+.s-atom {
+  top: 145px;
+  left: 10px;
+  font-size: 66px;
+  color: var(--teal);
+}
+
+/* شكل الدورق والمحلول */
+.s-flask {
+  right: 5px;
+  bottom: 100px;
+  font-size: 58px;
+  color: var(--deep);
+}
+
+/* الكارت الصغير على الصورة */
+.photo-tag {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: 38px;
+  background: #f8fbf9eF;
+  border: 1px solid #c7dfd2;
+  border-radius: 14px;
+  padding: 13px 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 28px #123b3612;
+}
+
+/* تنسيق عام */
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+/* الكارت الصغير على الصورة */
+.photo-tag b,.photo-tag small {
+  display: block;
+}
+
+.photo-tag b {
+  font-size: 12px;
+}
+
+.photo-tag small {
+  font-size: 10px;
+  color: #688077;
+  margin-top: 3px;
+}
+
+/* شريط المميزات */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  background: var(--deep);
+  color: var(--mist);
+  border-radius: 18px;
+  padding: 24px 28px;
+  gap: 18px;
+}
+
+.strip-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-right: 1px solid #ffffff25;
+  padding-left: 12px;
+}
+
+.strip-item:last-child {
+  border: 0;
+}
+
+.strip-item>span {
+  font-size: 28px;
+  color: var(--sage);
+}
+
+.strip-item b,.strip-item small {
+  display: block;
+}
+
+.strip-item b {
+  font-size: 12px;
+}
+
+.strip-item small {
+  font-size: 10px;
+  color: #b8d2c6;
+  margin-top: 5px;
+}
+
+/* قسم الكورسات والكروت */
+.courses {
+  padding: 100px 0;
+}
+
+.courses h2,.contact h2 {
+  font: 700 43px/1.1 Outfit;
+  letter-spacing: -1.5px;
+  margin: 13px 0;
+}
+
+.courses>div:first-child>p {
+  color: #688077;
+  font-size: 14px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.course-grid article {
+  background: #f8fbf9;
+  border: 1px solid #c6ddd1;
+  border-radius: 18px;
+  padding: 25px;
+  min-height: 220px;
+}
+
+.course-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #d5e8de;
+  color: var(--teal);
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.course-grid small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.course-grid h3 {
+  font: 700 20px Outfit;
+  margin: 9px 0;
+}
+
+.course-grid p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #688077;
+  margin: 0;
+}
+
+/* قسم التواصل */
+.contact {
+  background: var(--teal);
+  color: white;
+  border-radius: 22px;
+  padding: 42px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.contact .eyebrow {
+  color: #d5e8de;
+}
+
+.contact h2 {
+  margin-bottom: 0;
+}
+
+/* تنسيق عام */
+.light {
+  background: var(--mist);
+  color: var(--deep);
+}
+
+.light span {
+  color: var(--teal);
+}
+
+/* آخر الصفحة */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 28px;
+}
+
+footer>span {
+  font-size: 10px;
+  color: #688077;
+}
+
+/* رمز الذرة */
+.footer-brand .atom {
+  font-size: 30px;
+}
+
+/* آخر الصفحة */
+.footer-brand b {
+  font-size: 14px;
+}
+
+.footer-brand small {
+  font-size: 8px;
+}
+
+/* تظبيط الشاشات الصغيرة (الموبايل والتابلت) */
+@media(max-width:850px) {
+  /* تنسيق عام */
+  .wrap {
+    width: min(100% - 32px,620px);
+  }
+
+  /* الشريط العلوي */
+  .nav {
+    height: 72px;
+    padding: 0 15px;
+  }
+
+  /* اسم المدرس والشعار */
+  .brand b {
+    font-size: 16px;
+  }
+
+  /* رمز الذرة */
+  .atom {
+    font-size: 32px;
+  }
+
+  /* روابط القايمة */
+  nav {
+    display: none;
+    position: absolute;
+    top: 100px;
+    left: 16px;
+    right: 16px;
+    background: var(--white);
+    padding: 22px;
+    border-radius: 16px;
+    z-index: 10;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 12px 30px #123b3620;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  /* الشريط العلوي */
+  .nav-cta {
+    display: none;
+  }
+
+  /* زرار القايمة في الموبايل */
+  .menu {
+    display: block;
+  }
+
+  /* الواجهة الرئيسية */
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 15px;
+  }
+
+  .hero-copy {
+    padding: 35px 0 0;
+  }
+
+  /* تنسيق عام */
+  .visual {
+    height: 470px;
+    margin-top: -10px;
+  }
+
+  /* شريط المميزات */
+  .strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .strip-item:nth-child(2) {
+    border: 0;
+  }
+
+  /* قسم الكورسات والكروت */
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .courses {
+    padding: 70px 0;
+  }
+
+  /* قسم التواصل */
+  .contact {
+    padding: 30px;
+    display: block;
+  }
+
+  .contact .primary {
+    margin-top: 24px;
+  }
+
+  /* آخر الصفحة */
+  footer {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  footer>span {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* تظبيط الشاشات الصغيرة (الموبايل والتابلت) */
+@media(max-width:480px) {
+  /* العناوين */
+  h1 {
+    font-size: 54px;
+  }
+
+  /* تنسيق عام */
+  .visual {
+    height: 390px;
+  }
+
+  /* الدواير اللي ورا الصورة */
+  .orb-one {
+    width: 320px;
+    height: 320px;
+  }
+
+  .orb-two {
+    width: 250px;
+    height: 250px;
+  }
+
+  /* شريط المميزات */
+  .strip {
+    grid-template-columns: 1fr;
+  }
+
+  .strip-item {
+    border: 0;
+    border-bottom: 1px solid #ffffff25;
+    padding: 8px 0 14px;
+  }
+
+  .strip-item:last-child {
+    padding-bottom: 8px;
+  }
+
+  /* تنسيق عام */
+  .actions {
+    gap: 15px;
+  }
+
+  /* الزرار الأساسي */
+  .primary {
+    padding: 15px 18px;
+  }
+
+  /* خطوات افهم واتدرّب واتفوّق */
+  .stats {
+    margin-top: 38px;
+  }
+
+  /* قسم الكورسات والكروت */
+  .courses h2,.contact h2 {
+    font-size: 34px;
+  }
+}
+
+/* الدورق المتعلق وحبله (زرار الدارك مود) */
+.bulb {
+  position: absolute;
+  top: 0;
+  right: max(8px,calc((100% - 1240px)/2 - 20px));
+  z-index: 20;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 48px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top;
+  transition: transform .2s;
+}
+
+.bulb:hover {
+  transform: rotate(4deg);
+}
+
+.bulb i {
+  width: 3px;
+  height: 36px;
+  background: #66756f;
+}
+
+.bulb svg {
+  width: 48px;
+  height: 66px;
+  overflow: visible;
+}
+
+.bulb .glass {
+  fill: #ffe27a;
+  stroke: #e5ae23;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 12px #ffc933);
+}
+
+/* الشريط العلوي */
+.nav {
+  padding-right: 56px;
+}
+
+/* زرار تغيير اللغة */
+.lang {
+  border: 1px solid var(--teal);
+  background: none;
+  color: var(--deep);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 700 12px Cairo,sans-serif;
+  cursor: pointer;
+}
+
+/* تظبيط الاتجاه والخط في العربي */
+[dir=rtl] body,[dir=rtl] .lang,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .brand b,[dir=rtl] .stats b {
+  font-family: Cairo,sans-serif;
+}
+
+[dir=rtl] * {
+  letter-spacing: 0!important;
+}
+
+[dir=rtl] h1 {
+  line-height: 1.3;
+  font-size: clamp(44px,5.5vw,72px);
+}
+
+[dir=rtl] .nav-cta span,[dir=rtl] .primary span {
+  display: inline-block;
+  margin: 0 12px 0 0;
+  transform: scaleX(-1);
+}
+
+[dir=rtl] .play {
+  transform: scaleX(-1);
+}
+
+[dir=rtl] .strip-item {
+  border-right: 0;
+  border-left: 1px solid #ffffff25;
+  padding: 0 12px 0 0;
+}
+
+[dir=rtl] .strip-item:last-child {
+  border: 0;
+}
+
+/* الوضع الداكن (الدارك مود) */
+[data-theme=dark] {
+  --mist: #0d1c1a;
+  --sage: #8fc4a8;
+  --teal: #5fbfa9;
+  --deep: #e4f2ec;
+  --white: #142a26;
+  color-scheme: dark;
+}
+
+[data-theme=dark] :is(.nav,.course-grid article,.photo-tag) {
+  background: #142a26;
+  border-color: #2b4a43;
+}
+
+[data-theme=dark] :is(.intro,.stats small,.courses p,.course-grid p,.photo-tag small,footer>span) {
+  color: #a6c2b7;
+}
+
+[data-theme=dark] :is(.nav-cta,.primary:not(.light)) {
+  color: #0d1c1a;
+}
+
+[data-theme=dark] :is(.nav-cta,.primary) span {
+  color: #1d5c4f;
+}
+
+[data-theme=dark] .strip {
+  background: #173630;
+}
+
+[data-theme=dark] .contact {
+  background: #1f594d;
+}
+
+[data-theme=dark] .light {
+  background: #e4f2ec;
+  color: #0d1c1a;
+}
+
+[data-theme=dark] .course-icon {
+  background: #21433b;
+}
+
+[data-theme=dark] .bulb .glass {
+  filter: drop-shadow(0 0 14px #ffc933) drop-shadow(0 0 34px #ffc933);
+}
+
+/* تظبيط الشاشات الصغيرة (الموبايل والتابلت) */
+@media(max-width:850px) {
+  /* الشريط العلوي */
+  .nav {
+    padding-right: 52px;
+    gap: 8px;
+  }
+
+  /* الدورق المتعلق وحبله (زرار الدارك مود) */
+  .bulb {
+    right: 14px;
+  }
+
+  /* تظبيط الاتجاه والخط في العربي */
+  [dir=rtl] .strip-item:nth-child(2) {
+    border: 0;
+  }
+}
+
+/* تظبيط الشاشات الصغيرة (الموبايل والتابلت) */
+@media(max-width:480px) {
+  /* تظبيط الاتجاه والخط في العربي */
+  [dir=rtl] h1 {
+    font-size: 44px;
+  }
+
+  [dir=rtl] .strip-item {
+    border-left: 0;
+    border-bottom: 1px solid #ffffff25;
+  }
+
+  [dir=rtl] .strip-item:last-child {
+    border: 0;
+  }
+
+  /* اسم المدرس والشعار */
+  .brand small {
+    display: none;
+  }
+}
+
+/* شكل الدورق والمحلول */
+.bulb svg.flask {
+  width: 52px;
+  height: 65px;
+}
+
+.flask .liq {
+  fill: #3E8E7E;
+}
+
+.flask .gl {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* الوضع الداكن (الدارك مود) */
+[data-theme=dark] .flask .liq {
+  fill: #5fe0c2;
+}
+
+[data-theme=dark] .bulb .flask {
+  filter: drop-shadow(0 0 14px #5fe0c2);
+}
+
+  to {
+    transform: translateY(110%);
+  }
+}
+
+/* الدورق المتعلق وحبله (زرار الدارك مود) */
+.bulb {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.bulb:active {
+  cursor: grabbing;
+  transform: none;
+}
+
+.bulb i {
+  transition: height .35s cubic-bezier(.3,1.8,.5,1);
+}
+
+/* صورة المدرس */
+.portrait img {
+  -webkit-mask-image: linear-gradient(#000 86%,transparent);
+  mask-image: linear-gradient(#000 86%,transparent);
+}
+
+/* روابط القايمة */
+nav {
+  gap: 24px;
+}
+
+/* صفحتي الأسئلة والفيديوهات */
+.page {
+  padding: 64px 0;
+  min-height: 60vh;
+}
+
+.page h2 {
+  font-size: 40px;
+}
+
+/* زراير الإجابات */
+.opt {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  border: 1px solid var(--sage);
+  border-radius: 10px;
+  background: none;
+  color: var(--deep);
+  font: inherit;
+  cursor: pointer;
+}
+
+.opt.ok {
+  background: #2e7d4f;
+  color: #fff;
+}
+
+.opt.no {
+  background: #b23b3b;
+  color: #fff;
+}
+
+/* ===== الدخلة: زجاجتين بيفضوا وبعدين دخان ===== */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--mist);
+  cursor: pointer;
+  animation: reveal .8s 4.3s forwards;
+}
+
+/* مكان الزجاجتين */
+.pour {
+  position: absolute;
+  top: 18%;
+  width: 130px;
+  transform-origin: 50% 10%;
+}
+.pour.one {
+  left: calc(50% - 105px);
+  --angle: 105deg;
+}
+.pour.two {
+  left: calc(50% - 25px);
+  --angle: -105deg;
+}
+.pour {
+  animation: tilt 1s .4s ease-in-out forwards, hide .5s 3.1s forwards;
+}
+.pour svg {
+  width: 100%;
+  overflow: visible;
+}
+.pour .glass {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* المحلول جوه الزجاجة: سطحه يفضل مستوي ومستواه بيقل */
+.level {
+  fill: #3E8E7E;
+  transform: translate(40px, 68px) rotate(0deg) translateY(-6px);
+  animation: empty 2.6s .4s linear forwards;
+}
+
+/* المحلول وهو نازل */
+.stream {
+  position: absolute;
+  top: calc(18% + 17px);
+  bottom: 0;
+  width: 12px;
+  border-radius: 6px;
+  background: #3E8E7E;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: fall .4s 1.3s ease-in forwards, stop .4s 2.8s ease-in forwards;
+}
+.stream.one {
+  left: calc(50% - 36px);
+}
+.stream.two {
+  left: calc(50% + 24px);
+}
+
+/* الدخان */
+.smoke {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  margin: 0 0 -27vmax -27vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #a9cdb8 35%, transparent);
+  opacity: 0;
+  animation: puff 1.8s ease-out forwards;
+}
+
+/* حركات الدخلة */
+@keyframes tilt {
+  to {
+    transform: rotate(var(--angle));
+  }
+}
+@keyframes empty {
+  38% {
+    transform: translate(40px, 68px) rotate(calc(var(--angle) * -1)) translateY(-6px);
+  }
+  100% {
+    transform: translate(40px, 68px) rotate(calc(var(--angle) * -1)) translateY(48px);
+  }
+}
+@keyframes fall {
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes stop {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes puff {
+  from {
+    opacity: 0;
+    transform: scale(.1) translateY(20%);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@keyframes hide {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ===== شكل الإزاز الواقعي ===== */
+.pour {
+  filter: drop-shadow(0 12px 10px #0003);
+}
+.pour .glass {
+  stroke: #5d8a93;
+  stroke-width: 1.3;
+}
+.pour .marks {
+  fill: none;
+  stroke: #ffffffcc;
+  stroke-width: .8;
+}
+.pour .shine {
+  fill: none;
+  stroke: #ffffffd0;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* المحلول النازل: رفيع وبيتموج ولكل ازازة لون */
+.stream {
+  width: 9px;
+  border-radius: 40% 60% 50% 50% / 3% 3% 6% 6%;
+  box-shadow: inset 3px 0 3px #ffffff80, inset -2px 0 3px #0003;
+}
+.stream.one {
+  left: calc(50% - 35px);
+  background: linear-gradient(#63d8cccc, #0f7f78);
+}
+.stream.two {
+  left: calc(50% + 26px);
+  background: linear-gradient(#ffa25ccc, #c93a5b);
+}
+.stream::after {
+  content: "";
+  position: absolute;
+  inset: 0 2px;
+  background: repeating-linear-gradient(transparent 0 26px, #ffffff70 34px, transparent 44px);
+  animation: flow .35s linear infinite;
+}
+@keyframes flow {
+  to {
+    background-position: 0 44px;
+  }
+}
+
+/* دخان بلون المحلولين */
+.smoke:nth-of-type(odd) {
+  filter: hue-rotate(200deg);
+}
+
+/* تتقيل الدخان */
+.smoke {
+  background: radial-gradient(closest-side, #9fbfb2 50%, #a9cdb8aa 70%, transparent);
+}
+
+/* ===== الازازتين المتعلقين وخلط الألوان ===== */
+.nav {
+  padding-right: 104px;
+}
+.mate {
+  position: absolute;
+  top: 0;
+  right: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform .5s;
+  transform-origin: 50% 70px;
+}
+.mate .flask .liq {
+  fill: #d93a5b;
+}
+.flask .liq {
+  transition: fill .5s .6s, opacity .5s .6s;
+}
+
+/* وقت الخلط: التانية ترتفع وتميل وتصب */
+.bulb.mix > .flask .liq {
+  fill: #050505;
+}
+.drip {
+  position: absolute;
+  top: 34px;
+  right: 22px;
+  width: 4px;
+  height: 34px;
+  border-radius: 4px;
+  background: #d93a5b;
+  opacity: 0;
+}
+
+/* الموقع لما يسود */
+[data-theme=dark] {
+  --mist: #000;
+  --white: #111;
+}
+[data-theme=dark] :is(.nav, .course-grid article, .photo-tag) {
+  background: #101010;
+  border-color: #2a2a2a;
+}
+[data-theme=dark] :is(.strip, .contact) {
+  background: #141414;
+}
+[data-theme=dark] .bulb .flask {
+  filter: drop-shadow(0 0 6px #fff6);
+}
+
+@media (max-width: 850px) {
+  .nav {
+    padding-right: 84px;
+  }
+  .bulb {
+    right: 10px;
+  }
+  .bulb svg.flask {
+    width: 36px;
+    height: 45px;
+  }
+  .bulb {
+    width: 36px;
+  }
+  .mate {
+    right: 36px;
+    transform-origin: 50% 58px;
+  }
+  .drip {
+    right: 16px;
+    height: 24px;
+  }
+}
+
+/* حبل الازازة التانية يختفي وهي بتصب */
+.mate i {
+  transition: opacity .2s;
+}
+
+/* عشان اسم المدرس ما ينزلش سطرين في الموبايل */
+@media (max-width: 480px) {
+  header .atom {
+    display: none;
+  }
+  .brand b {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+/* الازازة الحمرا: تميل وتصب وترجع مكانها بلونها */
+.pouring .mate {
+  animation: tip 1.7s ease-in-out;
+}
+.pouring .mate i {
+  opacity: 0;
+}
+.pouring .drip {
+  animation: drip .7s .45s;
+}
+@keyframes tip {
+  30%, 70% {
+    transform: translate(17px, -26px) rotate(105deg);
+  }
+}
+@keyframes drip {
+  20%, 80% {
+    opacity: 1;
+  }
+}
+@media (max-width: 850px) {
+  @keyframes tip {
+    30%, 70% {
+      transform: translate(12px, -18px) rotate(105deg);
+    }
+  }
+}
+
+/* ===== صفحتي الدخول والتسجيل ===== */
+.auth {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+}
+.auth label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.auth input,
+.auth select {
+  padding: 12px;
+  border: 1px solid var(--sage);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--deep);
+  font: inherit;
+}
+.auth button {
+  border: 0;
+  cursor: pointer;
+  justify-content: center;
+}
+.auth a {
+  color: var(--teal);
+  font-weight: 700;
+}
